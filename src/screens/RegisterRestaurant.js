@@ -68,27 +68,26 @@ export default class RegisterRestaurant extends Component {
                 userEmail: userEmail,
             });
         } else {
-            this.setState({
-                showError: true,
-                registerFormError: "Please enter a valid email address.",
-                userEmail: ""
-            });
-        }
-    }
+this.setState({
+    showError: false,
+    registerFormError: "",
+    userPassword: userPassword,
+});
 
-    handleUserPassword(e) {
-        const userPassword = e;
-        const userPasswordFormate = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{10,}/;
-        if (userPassword.match(userPasswordFormate)) {
-            this.setState({
-                showError: false,
-                registerFormError: "",
-                userPassword: userPassword,
-            });
-        } else {
-            this.setState({
-                showError: true,
-                registerFormError: "Use alphanumeric, uppercase, lowercase & greater than 10 characters.",
+const userPasswordFormate = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{10,}/;
+if (userPassword.match(userPasswordFormate)) {
+    this.setState({
+        showError: true,
+        registerFormError: "Please enter a valid email address.",
+        userEmail: ""
+    });
+} else if (!userEmail.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/i)) {
+    this.setState({
+        showError: true,
+        registerFormError: "Use alphanumeric, uppercase, lowercase & greater than 10 characters.",
+        userPassword: "",
+    });
+}
                 userPassword: "",
             });
         }
@@ -203,27 +202,19 @@ export default class RegisterRestaurant extends Component {
                 showError: true,
                 registerFormError: "Please accept terms and conditions.",
             })
-        }
-    }
+const userNameFormate = /^([A-Za-z.\s_-]).{5,}$/;
+const userEmailFormate = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+const userPasswordFormate = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{10,}/;
+const userCountryFormate = /^([A-Za-z.\s_-]).{5,}$/;
+const userCityFormate = /^([A-Za-z.\s_-]).{5,}$/;
 
-    async handleCreateAccountBtn() {
-        const { userName, userEmail, userPassword, userConfirmPassword, userCity, userCountry, userGender, userAge, userProfileImage, userTNC } = this.state;
-
-        // const whiteSpaces = /^(?!\s*$)[-a-zA-Z0-9_:,.' ']{1,100}$/;
-        const userNameFormate = /^([A-Za-z.\s_-]).{5,}$/;
-        const userEmailFormate = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-        const userPasswordFormate = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{10,}/;
-        const userCountryFormate = /^([A-Za-z.\s_-]).{5,}$/;
-        const userCityFormate = /^([A-Za-z.\s_-]).{5,}$/;
-
-        if (!userName.match(userNameFormate)) {
-            this.setState({
-                showError: true,
-                registerFormError: "Please enter a valid name.",
-            });
-        } else if (!userEmail.match(userEmailFormate)) {
-            this.setState({
-                showError: true,
+if (!userName.match(userNameFormate)) {
+    this.setState({
+        showError: true,
+        registerFormError: "Please enter a valid name.",
+    });
+} else if (!userEmail.match(userEmailFormate)) {
+    this.setState({
                 registerFormError: "Please enter a valid email address.",
                 userEmail: ""
             });
